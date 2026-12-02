@@ -65,8 +65,8 @@ the files base64-encoded inside one JSON request, so an upload at these limits n
 memory; lower the limits for a small server.
 
 The SQL lives in `migrations/` and `internal/database/queries/`; the Go code in `internal/database` is generated
-from it. After changing either, run `go generate ./...`. Run the tests with `go test ./...` and the linters with
-`golangci-lint run` (`.golangci.yml`).
+from it. After changing either, run `go generate ./...`. Run the linters with `golangci-lint run`
+(`.golangci.yml`).
 
 To work on the single-page app itself, also run `API_URL=http://localhost:8080 npm run dev` in `client/`: the
 Vite dev server proxies `/api` to that address. `API_URL` can also be set in `client/.env.local`.
