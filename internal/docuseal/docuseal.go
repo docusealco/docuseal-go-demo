@@ -13,7 +13,6 @@ import (
 	"time"
 
 	sdk "github.com/docusealco/docuseal-go"
-	"github.com/docusealco/docuseal-go/core"
 	"github.com/google/uuid"
 )
 
@@ -262,7 +261,7 @@ func (c *Client) AuditLogURL(ctx context.Context, submissionID int64) (string, e
 // isTemplateWithoutFields recognizes the one rejection that the user can fix: DocuSeal answers 422 and names the
 // reason only in the message.
 func isTemplateWithoutFields(err error) bool {
-	var apiErr *core.APIError
+	var apiErr *sdk.APIError
 
 	return errors.As(err, &apiErr) &&
 		apiErr.StatusCode == http.StatusUnprocessableEntity &&

@@ -5,8 +5,8 @@ github.com/alexedwards/scs/v2 v2.9.0/go.mod h1:ToaROZxyKukJKT/xLcVQAChi5k6+Pn1Gv
 github.com/creack/pty v1.1.9/go.mod h1:oKZEueFk5CKHvIhNR5MUki03XCEU+Q6VDXinZuGJ33E=
 github.com/davecgh/go-spew v1.1.0/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
 github.com/davecgh/go-spew v1.1.1/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
-github.com/docusealco/docuseal-go v1.0.1 h1:9Ua4NJPWzW0ICY22Lz50fgM3i817NyttLW3l94Et7bg=
-github.com/docusealco/docuseal-go v1.0.1/go.mod h1:dpdnrBL0c0MJwelcWJeaBhc8pzzr+TpgUwmLq9FHLlo=
+github.com/docusealco/docuseal-go v1.0.2 h1:m2WvDS7smL/AVh6v8D1EGbeGFAK2nHyY6J9/y7VdRvI=
+github.com/docusealco/docuseal-go v1.0.2/go.mod h1:dpdnrBL0c0MJwelcWJeaBhc8pzzr+TpgUwmLq9FHLlo=
 github.com/dustin/go-humanize v1.1.0 h1:dbKTrvD0klcbBV/h4AWJdMuZogJACoMlvWIWZ5b2xWg=
 github.com/dustin/go-humanize v1.1.0/go.mod h1:hc1CvRkJMsgxqjmjMQF3QNRAZBwY8AXBAzKYoSX9sFI=
 github.com/golang-jwt/jwt/v5 v5.4.0 h1:jJN4zDEjOuLrf58D7fEGYMrWDiGczMt+IavHmCc8lvM=

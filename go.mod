@@ -7,7 +7,7 @@ toolchain go1.26.4
 require (
 	github.com/alexedwards/scs/pgxstore v0.0.0-20261119174900-ed2e92329119
 	github.com/alexedwards/scs/v2 v2.9.0
-	github.com/docusealco/docuseal-go v1.0.1
+	github.com/docusealco/docuseal-go v1.0.2
 	github.com/golang-jwt/jwt/v5 v5.4.0
 	github.com/google/uuid v1.6.0
 	github.com/jackc/pgx/v5 v5.13.0
