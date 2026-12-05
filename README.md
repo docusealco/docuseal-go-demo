@@ -53,35 +53,9 @@ npm --prefix client run build  # builds it into client/dist
 go run ./cmd/server            # http://localhost:8080
 ```
 
-The commands read `.env` from the current directory when it exists; variables that are already set in the
-environment win.
-
-The seed creates three demo accounts, listed on the sign-in page, all with the password `password`:
-`northside@example.com`, `lakeshore@example.com` and `summit@example.com`. Without the seed the first visit opens
-the sign-up page.
-
 The app needs the [webhook](#webhook) to work correctly: without it documents never change their status. On your machine that means running a tunnel.
 
-Uploads are PDF files, up to 10 per request and 50 MB each (`internal/server/upload.go`). The DocuSeal API takes
-the files base64-encoded inside one JSON request, so an upload at these limits needs well over a gigabyte of
-memory; lower the limits for a small server.
-
-The SQL lives in `migrations/` and `internal/database/queries/`; the Go code in `internal/database` is generated
-from it. After changing either, run `go generate ./...`. Run the linters with `golangci-lint run`
-(`.golangci.yml`).
-
-To work on the single-page app itself, also run `API_URL=http://localhost:8080 npm run dev` in `client/`: the
-Vite dev server proxies `/api` to that address. `API_URL` can also be set in `client/.env.local`.
-
-### Docker
-
-```sh
-docker build -t esignature-go-demo .
-docker run --env-file .env -p 8080:8080 esignature-go-demo    # applies the migrations, then starts
-docker run --env-file .env esignature-go-demo ./seed          # creates the demo accounts
-```
-
-`DATABASE_URL` must be reachable from inside the container.
+Seeding creates three demo accounts (password `password`).
 
 ## Configuration
 
@@ -93,9 +67,7 @@ docker run --env-file .env esignature-go-demo ./seed          # creates the demo
 | `DOCUSEAL_WEBHOOK_SECRET` | Optional. Value of the `X-Webhook-Secret` header sent with webhooks |
 | `DOCUSEAL_WEBHOOK_HMAC_SECRET` | Optional. Signing secret (`whsec_...`) of the webhook, used to verify the `X-Docuseal-Signature` header |
 | `DATABASE_URL` | PostgreSQL connection URL |
-| `PORT` | Port the server listens on. Default: `8080` |
 | `SESSION_COOKIE_SECURE` | Set to `true` when the app is served over HTTPS, so the session cookie is only sent over HTTPS. Default: `false` |
-| `CLIENT_DIR` | Folder with the built single-page app. Default: `client/dist` |
 
 | Environment | `DOCUSEAL_HOST` | API key |
 |---|---|---|
@@ -103,12 +75,7 @@ docker run --env-file .env esignature-go-demo ./seed          # creates the demo
 | EU | `docuseal.eu` | https://console.docuseal.eu/api |
 | On-Premises | `docuseal.yourdomain.com` | `https://docuseal.yourdomain.com/settings/api` |
 
-The API URL and the embed and form URLs are derived from `DOCUSEAL_HOST` (`internal/docuseal/config.go`). All
-DocuSeal calls, the embed tokens and the webhook verification are in `internal/docuseal`.
-
-Sessions are kept in PostgreSQL and identified by a random token in an `HttpOnly`, `SameSite=Lax` cookie, so
-there is no session secret to configure. Requests that change something are also rejected when another site
-makes the browser send them (`http.CrossOriginProtection`).
+The API URL and the embed and form URLs are derived from `DOCUSEAL_HOST` (`internal/docuseal/config.go`).
 
 ### Webhook
 
@@ -126,12 +93,6 @@ In the DocuSeal console add a webhook for the `form.viewed`, `form.started`, `fo
 
 Each secret that is set is verified. Both are optional: webhooks only change records matched by the random
 `external_id` the app assigns to each submitter, which isn't guessable, but setting a secret is still recommended.
-
-## API
-
-The single-page app talks to the server through one typed client, `client/src/api/client.ts`, built on
-[`openapi-fetch`](https://openapi-ts.dev/openapi-fetch/). The request and response types are in
-`client/src/api/schema.d.ts`; update them together with the server when an endpoint changes.
 
 ## Documentation
 
